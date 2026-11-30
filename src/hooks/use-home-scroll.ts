@@ -2,7 +2,11 @@ import { useEffect, useRef, type RefObject } from "react";
 import { shouldOpenShelves } from "@/lib/home-scroll";
 
 /** Only a user's vertical scroll may carry home into the shelves layer. */
-export function useHomeScroll(target: RefObject<HTMLDivElement | null>, enabled: boolean, onOpen: () => void) {
+export function useHomeScroll(
+  target: RefObject<HTMLDivElement | null>,
+  enabled: boolean,
+  onOpen: () => void,
+) {
   const callback = useRef(onOpen);
   callback.current = onOpen;
 
@@ -16,7 +20,15 @@ export function useHomeScroll(target: RefObject<HTMLDivElement | null>, enabled:
 
     const check = () => {
       if (opened || Date.now() - intentAt > 300) return;
-      if (shouldOpenShelves({ enabled, scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight, verticalIntent: intent })) {
+      if (
+        shouldOpenShelves({
+          enabled,
+          scrollTop: element.scrollTop,
+          scrollHeight: element.scrollHeight,
+          clientHeight: element.clientHeight,
+          verticalIntent: intent,
+        })
+      ) {
         opened = true;
         callback.current();
       }

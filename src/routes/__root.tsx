@@ -16,6 +16,7 @@ import { Shell } from "@/components/shop/Shell";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { registerOfflineSupport } from "@/lib/pwa-register";
+import { OfflineCatalogSync } from "@/components/shop/OfflineCatalogSync";
 
 const TITLE = "NGESSI LIBRARY — Digital books to discover and read";
 const DESCRIPTION =
@@ -84,7 +85,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Layers above the current screen: ?panel=<section> rises from the bottom, ?book=<id> opens a
   // book on top of it, and ?q=<text> is the search text.
-  validateSearch: (search: Record<string, unknown>): { book?: string; panel?: string; q?: string } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { book?: string; panel?: string; q?: string } => {
     const out: { book?: string; panel?: string; q?: string } = {};
     for (const key of ["book", "panel", "q"] as const) {
       const value = search[key];
@@ -161,6 +164,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <OfflineCatalogSync />
       <Shell>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />

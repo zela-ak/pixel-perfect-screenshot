@@ -11,6 +11,10 @@ export const catalogQueryOptions = queryOptions({
   queryKey: ["catalog"],
   queryFn: async () => {
     const inBrowser = typeof window !== "undefined";
+    if (inBrowser && !navigator.onLine) {
+      const saved = await loadCatalog();
+      if (saved) return saved;
+    }
     try {
       const fresh = await getCatalog();
       if (inBrowser) void saveCatalog(fresh);

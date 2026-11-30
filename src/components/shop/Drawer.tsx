@@ -9,6 +9,7 @@ import { catalogQueryOptions } from "@/lib/catalog-query";
 
 import { BookCover } from "./BookCover";
 import type { PanelId } from "./PanelLink";
+import { InstallApp } from "./InstallApp";
 
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -115,6 +116,7 @@ export function Drawer({ open, onClose }: { open: boolean; onClose: () => void }
       )}
 
       <div className="relative mt-auto pt-10">
+        <InstallApp />
         {!online && (
           <p className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-glow" aria-hidden />

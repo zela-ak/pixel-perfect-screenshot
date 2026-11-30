@@ -1,6 +1,9 @@
 # Roadmap
 
-- [ ] Open Categories when home scrolling reaches the bottom
+- [x] Verify saved catalogue, all covers, search, categories, book layers and online-only sign-in/purchase
+- [ ] Verify phone installation and offline cold launch — waits on publishing (no published URL or generated worker artifact available in sandbox)
+
+- [x] Open Categories when home scrolling reaches the bottom
 
 - [x] Improve owner desk: summary, filters, quick actions, book editor and categories
 - [x] Disable email verification; verify only the owner email holds admin access

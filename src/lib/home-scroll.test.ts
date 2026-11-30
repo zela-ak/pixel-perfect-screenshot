@@ -1,7 +1,13 @@
 import { expect, it } from "vitest";
 import { shouldOpenShelves } from "./home-scroll";
 
-const bottom = { enabled: true, scrollTop: 500, scrollHeight: 1200, clientHeight: 700, verticalIntent: 60 };
+const bottom = {
+  enabled: true,
+  scrollTop: 500,
+  scrollHeight: 1200,
+  clientHeight: 700,
+  verticalIntent: 60,
+};
 
 it("opens Categories when an upward swipe or downward scroll reaches the end of home", () => {
   expect(shouldOpenShelves(bottom)).toBe(true);

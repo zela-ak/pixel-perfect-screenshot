@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import { useOnline } from "@/hooks/use-online";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signin" | "signup" | "forgot";
 
 function AuthPage() {
+  const online = useOnline();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -41,6 +43,10 @@ function AuthPage() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    if (!online) {
+      setNotice("An internet connection is needed to sign in or manage your account.");
+      return;
+    }
     setBusy(true);
     setNotice(null);
     try {
@@ -116,10 +122,20 @@ function AuthPage() {
             />
           </div>
         )}
-        <Button type="submit" disabled={busy} className="h-12 w-full rounded-full text-base">
+        <Button
+          type="submit"
+          disabled={busy || !online}
+          className="h-12 w-full rounded-full text-base"
+        >
           {mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
         </Button>
       </form>
+
+      {!online && (
+        <p role="status" className="mt-4 text-sm text-muted-foreground">
+          Sign in needs internet. You can still browse the saved library.
+        </p>
+      )}
 
       {notice && (
         <p role="status" className="glass-flat mt-4 rounded-2xl p-4 text-sm">

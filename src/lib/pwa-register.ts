@@ -65,7 +65,7 @@ export async function registerOfflineSupport(): Promise<void> {
     const registration = await navigator.serviceWorker.register(SW_URL, { scope: "/" });
     await navigator.serviceWorker.ready;
     await rememberPage(registration, "/");
-    if (window.location.pathname !== "/") await rememberPage(registration, window.location.pathname);
+    // Never persist authenticated admin HTML or sign-in pages in the public app cache.
   } catch {
     // Without the worker the app still runs online and from the saved catalogue.
   }

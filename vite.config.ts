@@ -33,12 +33,18 @@ export default defineConfig({
           globPatterns: ["**/*.{js,css,svg,png,webmanifest,woff2}"],
           runtimeCaching: [
             {
-              urlPattern: ({ request, url }: Match) =>
-                request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+              urlPattern: ({ request, url, sameOrigin }: Match) =>
+                sameOrigin &&
+                request.mode === "navigate" &&
+                url.pathname === "/" &&
+                !url.pathname.startsWith("/~oauth"),
               handler: "NetworkFirst",
+              options: { networkTimeoutSeconds: 3, matchOptions: { ignoreSearch: true } },
             },
             {
-              urlPattern: ({ url, sameOrigin }: Match) => sameOrigin && url.pathname.startsWith("/assets/"),
+              urlPattern: ({ url, sameOrigin }: Match) =>
+                sameOrigin &&
+                /^\/assets\/[^/]+-[\w-]+\.(?:js|css|woff2|png|svg|webp)$/.test(url.pathname),
               handler: "CacheFirst",
               options: { cacheName: "built-assets" },
             },

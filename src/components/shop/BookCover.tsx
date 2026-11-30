@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadCover } from "@/lib/offline-covers";
+import { useOnline } from "@/hooks/use-online";
 
 import type { Book } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
@@ -12,7 +14,27 @@ type Props = {
 
 export function BookCover({ book, className, priority = false }: Props) {
   const [failed, setFailed] = useState(false);
-  const showImage = Boolean(book.cover_url) && !failed;
+  const [savedUrl, setSavedUrl] = useState<string | null>(null);
+  const online = useOnline();
+  useEffect(() => {
+    setFailed(false);
+    setSavedUrl(null);
+  }, [book.cover_url, online]);
+  useEffect(() => {
+    if (!book.cover_url || (online && !failed)) return;
+    let cancelled = false;
+    let objectUrl: string | null = null;
+    void loadCover(book.cover_url).then((blob) => {
+      if (!blob || cancelled) return;
+      objectUrl = URL.createObjectURL(blob);
+      setSavedUrl(objectUrl);
+    });
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [book.cover_url, online, failed]);
+  const showImage = Boolean(savedUrl || (book.cover_url && !failed));
 
   return (
     <div
@@ -23,7 +45,7 @@ export function BookCover({ book, className, priority = false }: Props) {
     >
       {showImage ? (
         <img
-          src={book.cover_url ?? undefined}
+          src={savedUrl ?? book.cover_url ?? undefined}
           alt={`Cover of ${book.title}`}
           width={480}
           height={720}

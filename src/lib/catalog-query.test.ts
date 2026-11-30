@@ -39,6 +39,18 @@ describe("catalogue loading", () => {
     expect(result).toBe(saved);
   });
 
+  it("returns the saved catalogue immediately when the device reports offline", async () => {
+    const { catalogQueryOptions } = await import("./catalog-query");
+    const online = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    loadCatalog.mockResolvedValue(saved);
+    try {
+      expect(await new QueryClient().fetchQuery(catalogQueryOptions)).toBe(saved);
+      expect(getCatalog).not.toHaveBeenCalled();
+    } finally {
+      online.mockRestore();
+    }
+  });
+
   it("fails when offline and nothing was ever saved", async () => {
     const { catalogQueryOptions } = await import("./catalog-query");
     getCatalog.mockRejectedValue(new TypeError("Failed to fetch"));
