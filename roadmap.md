@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Make the Vercel deployment load the public catalogue and verify its live URL — compatibility fix ready; live check waits on the Vercel URL
+- [ ] Make the Vercel deployment load the public catalogue and verify its live URL — configuration validated; live recheck waits on Vercel deploying the synced commit
 
 - [x] Verify saved catalogue, all covers, search, categories, book layers and online-only sign-in/purchase
 - [ ] Verify phone installation and offline cold launch — waits on publishing (no published URL or generated worker artifact available in sandbox)
