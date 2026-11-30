@@ -4,10 +4,8 @@ import type { Database } from "@/integrations/supabase/types";
 import type { Catalog } from "./catalog";
 
 /** Public catalogue read: published books and categories only, as an anonymous visitor. */
-export async function fetchCatalog(): Promise<Catalog> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  if (!url || !key) throw new Error("Catalogue backend is not configured");
+export async function fetchCatalog(config: { url: string; key: string }): Promise<Catalog> {
+  const { url, key } = config;
 
   const supabasePublic = createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
