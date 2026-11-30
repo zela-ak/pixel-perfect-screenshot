@@ -42,3 +42,4 @@ use the editor.
 - Sign-in is email and password only, for the owner; non-owner accounts are sent to the library. Why: the user removed social sign-in.
 
 - Owner desk filters and counts live in `src/lib/admin-desk.ts`, with URL state on the admin route; book and category management use separate components. Why: keep management screens focused and filter behaviour testable.
+- Home-to-shelves scroll intent is handled by `useHomeScroll` on the stage, never window scroll. Why: user scrolling opens Categories without reopening layers on scroll restoration.

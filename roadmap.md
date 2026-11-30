@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Open Categories when home scrolling reaches the bottom
+
 - [x] Improve owner desk: summary, filters, quick actions, book editor and categories
 - [x] Disable email verification; verify only the owner email holds admin access
 

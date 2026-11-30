@@ -1,5 +1,6 @@
 import { useCanGoBack, useRouter, useRouterState, useSearch } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { useHomeScroll } from "@/hooks/use-home-scroll";
 
 import { BookLayer } from "./BookLayer";
 import { BottomNav } from "./BottomNav";
@@ -24,6 +25,10 @@ export function Shell({ children }: { children: ReactNode }) {
   const isShop = !PRIVATE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   const bookId = isShop ? search.book : undefined;
   const panelId = isShop ? search.panel : undefined;
+  const stageScroll = useRef<HTMLDivElement | null>(null);
+  useHomeScroll(stageScroll, pathname === "/" && !menuOpen && !bookId && !panelId, () => {
+    void router.navigate({ to: "/", search: { panel: "shelves" }, resetScroll: false });
+  });
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
@@ -96,6 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
           inert={covered}
         >
           <div
+            ref={stageScroll}
             id="stage-scroll"
             data-scroll-restoration-id="stage"
             className="no-scrollbar absolute inset-0 overflow-y-auto overscroll-contain"
