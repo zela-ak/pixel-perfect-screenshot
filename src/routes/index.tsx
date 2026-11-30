@@ -1,20 +1,13 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowUpRight, Search } from "lucide-react";
 
 import { BookCover } from "@/components/shop/BookCover";
 import { BookLink } from "@/components/shop/BookLink";
-import { BookLine, OfferTicket } from "@/components/shop/BookRows";
 import { CatalogError } from "@/components/shop/CatalogError";
 import { MenuButton, Wordmark } from "@/components/shop/PageHeader";
-import { Price } from "@/components/shop/Price";
-import {
-  booksInCategory,
-  featuredBooks,
-  newArrivals,
-  offerBooks,
-  recommendedBooks,
-} from "@/lib/catalog";
+import { PanelLink } from "@/components/shop/PanelLink";
+import { featuredBooks, getPricing, newArrivals, offerBooks, recommendedBooks } from "@/lib/catalog";
 import { catalogQueryOptions } from "@/lib/catalog-query";
 import { cn } from "@/lib/utils";
 
@@ -41,69 +34,58 @@ export const Route = createFileRoute("/")({
   notFoundComponent: () => null,
 });
 
-function SectionLabel({ id, children, aside }: { id: string; children: string; aside?: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <h2 id={id} className="eyebrow text-muted-foreground">
-        {children}
-      </h2>
-      {aside && <p className="font-display text-base italic text-muted-foreground">{aside}</p>}
-    </div>
-  );
-}
+const doorClass =
+  "glass-flat relative block h-full overflow-hidden rounded-[1.75rem] p-5 transition-transform active:scale-[0.98]";
 
+// The home screen stays short: Featured is shown in full, and every other section is a door
+// that opens as its own page rising from the bottom.
 function Index() {
   const { data } = useSuspenseQuery(catalogQueryOptions);
   const { books, categories } = data;
   const featured = featuredBooks(books);
-  const arrivals = newArrivals(books, 4);
-  const recommended = recommendedBooks(books).slice(0, 4);
-  const offers = offerBooks(books).slice(0, 3);
+  const arrivals = newArrivals(books, 12);
+  const recommended = recommendedBooks(books);
+  const offers = offerBooks(books);
+  const bestSaving = Math.max(0, ...offers.map((b) => getPricing(b).percentOff));
 
   return (
-    <div className="mx-auto w-full max-w-6xl pb-36">
+    <div className="mx-auto w-full max-w-6xl pb-32">
       <header className="flex items-center justify-between gap-4 px-5 pt-safe">
         <Wordmark />
         <MenuButton />
       </header>
 
       <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-10">
-        <div className="rise-in px-5 pt-12 lg:pt-0">
-          <h1 className="font-display text-[3.4rem] leading-[0.95] lg:text-[4.4rem]">
+        <div className="rise-in px-5 pt-9 lg:pt-0">
+          <h1 className="font-display text-[3.1rem] leading-[0.95] lg:text-[4.4rem]">
             A library that
             <br />
             <span className="whitespace-nowrap">
               <em className="pl-10">travels</em> with you.
             </span>
           </h1>
-          <p className="mt-5 max-w-xs text-sm text-muted-foreground">
-            {books.length} {books.length === 1 ? "book" : "books"} across {categories.length}{" "}
-            {categories.length === 1 ? "shelf" : "shelves"}, ready to read wherever you are.
-          </p>
-          <Link
-            to="/search"
-            className="glass mt-8 flex h-14 max-w-md items-center gap-3 rounded-full px-5 text-sm text-muted-foreground"
+          <PanelLink
+            panel="search"
+            className="glass mt-7 flex h-14 max-w-md items-center gap-3 rounded-full px-5 text-sm text-muted-foreground"
           >
             <Search className="h-5 w-5 shrink-0 text-foreground" aria-hidden />
             Search by title or author
-          </Link>
+          </PanelLink>
         </div>
 
         {featured.length > 0 && (
-          <section aria-labelledby="featured" className="mt-14 min-w-0 lg:mt-10">
-            <div className="px-5">
-              <SectionLabel id="featured" aside="Chosen by the librarian">
-                Featured books
-              </SectionLabel>
-            </div>
-            <ul className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 pt-12">
+          <section aria-labelledby="featured" className="mt-10 min-w-0">
+            <h2 id="featured" className="eyebrow px-5 text-muted-foreground">
+              Featured books
+            </h2>
+            <ul className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 pt-11">
               {featured.map((book, i) => (
                 <li
                   key={book.id}
                   className={cn(
                     "relative shrink-0 snap-center",
-                    i === 0 ? "w-[56vw] max-w-[250px]" : "w-[46vw] max-w-[200px]",
-                    i % 2 === 1 && "mt-10",
+                    i === 0 ? "w-[50vw] max-w-[230px]" : "w-[42vw] max-w-[190px]",
+                    i % 2 === 1 && "mt-8",
                   )}
                 >
                   <BookLink bookId={book.id} className="block">
@@ -118,10 +100,10 @@ function Index() {
                       priority={i === 0}
                       className={i % 2 === 0 ? "-rotate-[1.5deg]" : "rotate-[1.5deg]"}
                     />
-                    <span className="font-display mt-5 block text-2xl leading-[1.05]">
+                    <span className="font-display mt-4 block text-xl leading-[1.05]">
                       {book.title}
                     </span>
-                    <span className="mt-1.5 block text-sm text-muted-foreground">{book.author}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{book.author}</span>
                   </BookLink>
                 </li>
               ))}
@@ -130,94 +112,79 @@ function Index() {
         )}
       </div>
 
-      <div className="mt-16 grid gap-16 px-5 lg:grid-cols-2 lg:gap-20">
-        {arrivals.length > 0 && (
-          <section aria-labelledby="arrivals">
-            <SectionLabel id="arrivals" aside="Fresh on the shelves">
-              New arrivals
-            </SectionLabel>
-            <ol className="mt-4 border-t border-border">
-              {arrivals.map((book, i) => (
-                <li key={book.id}>
-                  <BookLine book={book} index={i} />
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
+      {books.length > 0 && (
+        <section aria-label="More from the library" className="mt-8 px-5">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <li className="col-span-2">
+              <PanelLink panel="arrivals" className={cn(doorClass, "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4")}>
+                <span className="min-w-0">
+                  <span className="eyebrow text-muted-foreground">
+                    {arrivals.length} fresh {arrivals.length === 1 ? "title" : "titles"}
+                  </span>
+                  <span className="font-display mt-2 block text-[2rem] leading-none">New arrivals</span>
+                </span>
+                <span className="flex items-end" aria-hidden>
+                  {arrivals.slice(0, 3).map((book, n) => (
+                    <BookCover
+                      key={book.id}
+                      book={book}
+                      className={n === 0 ? "w-11 -rotate-6" : n === 1 ? "-ml-4 w-13" : "-ml-4 w-11 rotate-6"}
+                    />
+                  ))}
+                </span>
+              </PanelLink>
+            </li>
 
-        {categories.length > 0 && (
-          <section aria-labelledby="shelves">
-            <SectionLabel id="shelves">Categories</SectionLabel>
-            <ul className="mt-4">
-              {categories.map((category, i) => (
-                <li key={category.id}>
-                  <Link
-                    to="/category/$slug"
-                    params={{ slug: category.slug }}
-                    className={cn(
-                      "group flex items-start justify-between gap-4 py-3",
-                      i % 2 === 1 && "pl-8",
-                    )}
-                  >
-                    <span className="min-w-0">
-                      <span className="font-display text-[2.3rem] leading-none">
-                        {category.name}
-                      </span>
-                      <sup className="ml-1.5 text-xs font-semibold text-glow">
-                        {booksInCategory(books, category.id).length}
-                      </sup>
-                      {category.tagline && (
-                        <span className="mt-1 block text-sm text-muted-foreground">
-                          {category.tagline}
-                        </span>
-                      )}
-                    </span>
-                    <ArrowUpRight className="mt-2 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
+            <li>
+              <PanelLink panel="recommended" className={doorClass}>
+                {recommended[0] && (
+                  <BookCover
+                    book={recommended[0]}
+                    className="absolute -right-3 -top-4 w-[46%] rotate-6 opacity-90"
+                  />
+                )}
+                <span className="eyebrow relative block pt-16 text-muted-foreground">
+                  {recommended.length} picked
+                </span>
+                <span className="font-display relative mt-2 block text-[1.6rem] leading-[1.02]">
+                  Recommended
+                  <br />
+                  books
+                </span>
+              </PanelLink>
+            </li>
 
-      {recommended.length > 0 && (
-        <section aria-labelledby="recommended" className="mt-16 px-5">
-          <SectionLabel id="recommended" aside="Worth your evening">
-            Recommended books
-          </SectionLabel>
-          <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 pb-10 lg:grid-cols-4 lg:gap-x-14">
-            {recommended.map((book, i) => (
-              <li key={book.id} className={i % 2 === 1 ? "translate-y-10" : undefined}>
-                <BookLink bookId={book.id} className="block">
-                  <BookCover book={book} />
-                  <span className="font-display mt-4 block text-xl leading-tight">{book.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{book.author}</span>
-                  <Price book={book} className="mt-2" />
-                </BookLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+            <li>
+              <PanelLink panel="offers" className={doorClass}>
+                <span
+                  aria-hidden
+                  className="absolute -right-10 -top-10 h-32 w-32 bg-[radial-gradient(closest-side,var(--glow),transparent)] opacity-40"
+                />
+                <span className="font-display relative block text-[3.2rem] leading-none text-glow">
+                  {bestSaving > 0 ? `−${bestSaving}%` : "0"}
+                </span>
+                <span className="eyebrow relative mt-2 block text-muted-foreground">
+                  {offers.length} on offer
+                </span>
+                <span className="font-display relative mt-2 block text-[1.6rem] leading-[1.02]">
+                  Special
+                  <br />
+                  offers
+                </span>
+              </PanelLink>
+            </li>
 
-      {offers.length > 0 && (
-        <section aria-labelledby="offers" className="mt-16 px-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 id="offers" className="eyebrow text-muted-foreground">
-              Special offers
-            </h2>
-            <Link to="/offers" className="text-sm underline decoration-glow underline-offset-4">
-              All offers
-            </Link>
-          </div>
-          <ul className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-6">
-            {offers.map((book) => (
-              <li key={book.id}>
-                <OfferTicket book={book} />
-              </li>
-            ))}
+            <li className="col-span-2 lg:col-span-4">
+              <PanelLink panel="shelves" className={cn(doorClass, "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4")}>
+                <span className="min-w-0">
+                  <span className="eyebrow text-muted-foreground">Categories</span>
+                  <span className="font-display mt-2 block text-[1.45rem] leading-[1.15]">
+                    {categories.map((c) => c.name).join(" · ") || "Coming soon"}
+                  </span>
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-muted-foreground" aria-hidden />
+              </PanelLink>
+            </li>
           </ul>
         </section>
       )}

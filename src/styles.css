@@ -301,16 +301,34 @@
   animation: rise-in 600ms var(--ease-layer) both;
 }
 
-/* Google's sign-in button colours are fixed by Google's brand rules (dark theme). */
-.btn-google {
-  background-color: #131314;
-  border: 1px solid #8e918f;
-  color: #e3e3e3;
+.panel {
+  transform: translateY(104%);
+  visibility: hidden;
+  transition:
+    transform 520ms var(--ease-layer),
+    visibility 0s linear 520ms;
+}
+.panel[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 520ms var(--ease-layer),
+    visibility 0s;
+}
+/* A panel steps back in turn when a book opens above it. */
+.panel[data-open="true"][data-covered="true"] {
+  transform: scale(0.94) translateY(-0.75rem);
+}
+
+.drawer[data-open="true"] .drawer-item {
+  animation: rise-in 520ms var(--ease-layer) both;
+  animation-delay: calc(var(--i, 0) * 55ms + 120ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage,
   .layer,
+  .panel,
   .drawer,
   .sheet,
   .scrim {
@@ -319,7 +337,8 @@
   .stage[data-layered] {
     transform: none;
   }
-  .rise-in {
+  .rise-in,
+  .drawer[data-open="true"] .drawer-item {
     animation: none;
   }
 }

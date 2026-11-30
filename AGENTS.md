@@ -33,9 +33,10 @@ use the editor.
 
 - Catalogue reads go through `catalogQueryOptions` (`src/lib/catalog-query.ts`): network first, IndexedDB copy as fallback. Why: every public screen must work offline.
 - Pricing and section rules (offers, new arrivals, search) live in `src/lib/catalog.ts`, tested in `catalog.test.ts`. Why: one source for what the app charges and shows.
-- A book opens via the root `?book=<id>` search param as a layer (`components/shop/BookLayer`), not a route. Why: the screen underneath must keep its state and scroll.
+- Sections and books open as layers from root search params, not routes: `?panel=<id>` (`components/shop/SectionPanel`) and `?book=<id>` (`BookLayer`); the old section routes only redirect. Why: the home screen stays short and keeps its state underneath.
 - Screens scroll inside `#stage-scroll` (`components/shop/Shell`), never the window. Why: the stage scales behind drawers and layers.
 - Owner writes use the browser client under RLS (`components/admin/admin-data.ts`); `has_role` decides access. Why: no privileged server path to guard.
 - Storage buckets are private (public buckets are blocked): covers are served by `/api/covers/$`, book files are never served publicly.
 - The service worker is registered only in `src/lib/pwa-register.ts`, never in previews or dev.
 - Colours are tokens in `src/styles.css` drawn from the user's reference images; do not add new hues.
+- Sign-in is email and password only, for the owner; non-owner accounts are sent to the library. Why: the user removed social sign-in.

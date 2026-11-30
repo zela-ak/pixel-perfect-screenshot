@@ -4,6 +4,7 @@ import { ChevronDown, WifiOff, Smartphone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useOnline } from "@/hooks/use-online";
+import { useSwipeDown } from "@/hooks/use-swipe-down";
 import { formatShortDate, type Book } from "@/lib/catalog";
 import { catalogQueryOptions } from "@/lib/catalog-query";
 
@@ -19,6 +20,8 @@ export function BookLayer({ bookId, onClose }: Props) {
   const [buyOpen, setBuyOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLElement>(null);
+  const swipe = useSwipeDown(layerRef, onClose);
 
   const current = bookId ? data?.books.find((b) => b.id === bookId) : undefined;
   // Keep showing the last book while the layer slides away.
@@ -43,14 +46,22 @@ export function BookLayer({ bookId, onClose }: Props) {
 
   return (
     <aside
+      ref={layerRef}
       role="dialog"
       aria-modal="true"
       aria-label={book ? book.title : "Book"}
       data-open={open}
       inert={!open}
-      className="layer glass-strong fixed inset-x-0 bottom-0 top-[max(env(safe-area-inset-top),0.75rem)] z-40 flex flex-col overflow-hidden rounded-t-[2rem] shadow-float lg:inset-y-3 lg:left-auto lg:right-3 lg:w-[540px] lg:rounded-[2rem]"
+      className="layer glass-strong fixed inset-x-0 bottom-0 top-[max(env(safe-area-inset-top),0.75rem)] z-50 flex flex-col overflow-hidden rounded-t-[2rem] shadow-float lg:inset-y-3 lg:left-auto lg:right-3 lg:w-[540px] lg:rounded-[2rem]"
     >
-      <div className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 pb-2 pt-4">
+      <div
+        {...swipe}
+        className="flex h-7 shrink-0 cursor-grab touch-none items-center justify-center lg:hidden"
+        aria-hidden
+      >
+        <span className="h-1 w-10 rounded-full bg-foreground/40" />
+      </div>
+      <div className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 pb-2 lg:pt-4">
         <button
           ref={closeRef}
           type="button"
@@ -97,8 +108,8 @@ export function BookLayer({ bookId, onClose }: Props) {
                   <dt className="eyebrow self-center text-muted-foreground">Shelf</dt>
                   <dd>
                     <Link
-                      to="/category/$slug"
-                      params={{ slug: category.slug }}
+                      to="/"
+                      search={{ panel: `shelf-${category.slug}` }}
                       className="underline decoration-glow underline-offset-4"
                     >
                       {category.name}

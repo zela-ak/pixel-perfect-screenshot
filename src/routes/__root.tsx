@@ -82,10 +82,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // ?book=<id> opens a book as a layer above whichever screen is showing.
-  validateSearch: (search: Record<string, unknown>): { book?: string } => {
-    const book = search["book"];
-    return typeof book === "string" && book ? { book } : {};
+  // Layers above the current screen: ?panel=<section> rises from the bottom, ?book=<id> opens a
+  // book on top of it, and ?q=<text> is the search text.
+  validateSearch: (search: Record<string, unknown>): { book?: string; panel?: string; q?: string } => {
+    const out: { book?: string; panel?: string; q?: string } = {};
+    for (const key of ["book", "panel", "q"] as const) {
+      const value = search[key];
+      if (typeof value === "string" && value) out[key] = value;
+    }
+    return out;
   },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.

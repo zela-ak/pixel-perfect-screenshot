@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { BookCover } from "@/components/shop/BookCover";
@@ -48,6 +48,14 @@ export function AdminDesk({ userId, userEmail }: { userId: string; userEmail: st
     },
   });
 
+  // Any other account sees the same library as everyone, so send it there.
+  const notOwner = role.data === false;
+  useEffect(() => {
+    if (!notOwner) return;
+    toast.message("This account isn't the owner's, so here is the library.");
+    void navigate({ to: "/", replace: true });
+  }, [notOwner, navigate]);
+
   const signOut = async () => {
     await queryClient.cancelQueries();
     queryClient.clear();
@@ -78,13 +86,7 @@ export function AdminDesk({ userId, userEmail }: { userId: string; userEmail: st
       ) : role.data ? (
         <Desk />
       ) : (
-        <div className="glass-flat mt-12 rounded-3xl p-7">
-          <h2 className="font-display text-3xl">This account can't manage the library</h2>
-          <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            Only the owner's account has access. Sign out and sign in with the owner's email
-            address.
-          </p>
-        </div>
+        <p className="mt-12 text-sm text-muted-foreground">Opening the library…</p>
       )}
     </div>
   );
