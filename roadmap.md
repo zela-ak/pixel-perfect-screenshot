@@ -1,9 +1,10 @@
 # Roadmap
 
-- [ ] Make the Vercel deployment load the public catalogue and verify its live URL — configuration validated; live recheck waits on Vercel deploying the synced commit
+- [x] Verify Vercel public catalogue and cover images on ngessilibrary.vercel.app
+- [ ] Show Add to Home Screen on mobile without relying on a browser prompt — local fix verified; Vercel needs a deployment of the updated code
 
 - [x] Verify saved catalogue, all covers, search, categories, book layers and online-only sign-in/purchase
-- [ ] Verify phone installation and offline cold launch — waits on publishing (no published URL or generated worker artifact available in sandbox)
+- [ ] Verify phone installation and offline cold launch — Vercel currently returns 404 for /sw.js; offline cold launch is not verified
 
 - [x] Open Categories when home scrolling reaches the bottom
 
