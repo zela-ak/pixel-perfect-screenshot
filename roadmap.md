@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Public app: home, categories, search, offers, book screen, drawer, layered transitions
-- [ ] Admin area: sign-in, books, categories, uploads
-- [ ] Owner access for ayoubzela@gmail.com
-- [ ] Offline: local catalogue cache, installable app, offline purchase message
-- [ ] Mobile money payments (M-Pesa, Tigo Pesa, Airtel Money) with backend verification — waits on the payment provider account
+- [x] Public app: home, categories, search, offers, book screen, drawer, layered transitions
+- [x] Admin area: sign-in, books, categories, uploads (built; not yet tried signed in)
+- [x] Owner access for ayoubzela@gmail.com
+- [x] Offline: local catalogue cache, installable app, offline purchase message
+- [ ] Mobile money payments (M-Pesa, Tigo Pesa, Airtel Money) with backend verification — waits on the owner opening a mobile money merchant account (e.g. Selcom, AzamPay, ClickPesa)
 - [ ] After payments: buyer access to purchased book files and offline reading
