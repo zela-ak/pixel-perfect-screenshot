@@ -30,10 +30,21 @@ const books = [
   book({ id: "a", title: "Lantern", is_published: true, is_featured: true, category_id: "c1" }),
   book({ id: "b", title: "Two Chairs", is_published: false, category_id: "c2" }),
   book({ id: "c", title: "Unhurried", discount_price: 9000, category_id: "c1" }),
-  book({ id: "d", title: "Old Offer", discount_price: 9000, offer_ends_at: "2026-11-01T00:00:00Z" }),
+  book({
+    id: "d",
+    title: "Old Offer",
+    discount_price: 9000,
+    offer_ends_at: "2026-11-01T00:00:00Z",
+  }),
 ];
 const withFile = new Set(["a", "c"]);
-const base = { filter: "all" as const, query: "", categoryId: null, bookIdsWithFile: withFile, now };
+const base = {
+  filter: "all" as const,
+  query: "",
+  categoryId: null,
+  bookIdsWithFile: withFile,
+  now,
+};
 const ids = (list: Book[]) => list.map((b) => b.id);
 
 describe("owner desk filters", () => {
@@ -50,7 +61,12 @@ describe("owner desk filters", () => {
   });
 
   it("combines the category, the search text and the quick filter", () => {
-    const result = filterDeskBooks(books, { ...base, categoryId: "c1", query: "lan", filter: "live" });
+    const result = filterDeskBooks(books, {
+      ...base,
+      categoryId: "c1",
+      query: "lan",
+      filter: "live",
+    });
     expect(ids(result)).toEqual(["a"]);
   });
 

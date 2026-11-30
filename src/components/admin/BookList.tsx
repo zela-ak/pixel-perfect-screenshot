@@ -64,7 +64,16 @@ type Props = {
   refresh: () => void;
 };
 
-export function BookList({ books, categories, withFile, counts, onEdit, onAdd, askConfirm, refresh }: Props) {
+export function BookList({
+  books,
+  categories,
+  withFile,
+  counts,
+  onEdit,
+  onAdd,
+  askConfirm,
+  refresh,
+}: Props) {
   const search = useSearch({ from: "/_authenticated/admin" });
   const navigate = useNavigate({ from: "/admin" });
   const filter = search.show ?? "all";
@@ -92,7 +101,8 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
       replace: true,
     });
 
-  const onError = (e: unknown) => toast.error(e instanceof Error ? e.message : "That change wasn't saved");
+  const onError = (e: unknown) =>
+    toast.error(e instanceof Error ? e.message : "That change wasn't saved");
   const flag = useMutation({
     mutationFn: (v: { id: string; flag: Parameters<typeof setBookFlag>[1]; value: boolean }) =>
       setBookFlag(v.id, v.flag, v.value),
@@ -109,14 +119,18 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
   });
 
   const shown = filterDeskBooks(books, { filter, query, categoryId, bookIdsWithFile: withFile });
-  const categoryName = (id: string | null) => categories.find((c) => c.id === id)?.name ?? "No category";
+  const categoryName = (id: string | null) =>
+    categories.find((c) => c.id === id)?.name ?? "No category";
   const filtered = filter !== "all" || query !== "" || categoryId !== null;
 
   return (
     <div>
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem]">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
           <Input
             type="search"
             value={query}
@@ -126,7 +140,10 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
             className="h-12 rounded-full pl-11 pr-5"
           />
         </div>
-        <Select value={categoryId ?? ALL_CATEGORIES} onValueChange={(v) => update({ cat: v === ALL_CATEGORIES ? null : v })}>
+        <Select
+          value={categoryId ?? ALL_CATEGORIES}
+          onValueChange={(v) => update({ cat: v === ALL_CATEGORIES ? null : v })}
+        >
           <SelectTrigger className="h-12 rounded-full px-5" aria-label="Category">
             <SelectValue />
           </SelectTrigger>
@@ -141,7 +158,11 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
         </Select>
       </div>
 
-      <div className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5" role="group" aria-label="Show">
+      <div
+        className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5"
+        role="group"
+        aria-label="Show"
+      >
         {BOOK_FILTERS.map((f) => (
           <button
             key={f}
@@ -154,7 +175,9 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
             )}
           >
             {FILTER_LABELS[f]}
-            <span className={cn("text-xs", filter === f ? "opacity-70" : "text-muted-foreground")}>{counts[f]}</span>
+            <span className={cn("text-xs", filter === f ? "opacity-70" : "text-muted-foreground")}>
+              {counts[f]}
+            </span>
           </button>
         ))}
       </div>
@@ -179,32 +202,51 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
           const pricing = getPricing(book);
           const hasFile = withFile.has(book.id);
           return (
-            <li key={book.id} className={cn("glass-flat rounded-3xl p-3 pr-2", !book.is_published && "opacity-80")}>
+            <li
+              key={book.id}
+              className={cn("glass-flat rounded-3xl p-3 pr-2", !book.is_published && "opacity-80")}
+            >
               <div className="grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3">
-                <button type="button" onClick={() => onEdit(book)} aria-label={`Edit ${book.title}`} className="rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => onEdit(book)}
+                  aria-label={`Edit ${book.title}`}
+                  className="rounded-lg"
+                >
                   <BookCover book={book} className="w-13" />
                 </button>
                 <button type="button" onClick={() => onEdit(book)} className="min-w-0 text-left">
-                  <span className="font-display block truncate text-xl leading-tight">{book.title}</span>
+                  <span className="font-display block truncate text-xl leading-tight">
+                    {book.title}
+                  </span>
                   <span className="block truncate text-xs text-muted-foreground">
                     {book.author} · {categoryName(book.category_id)}
                   </span>
                   <span className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm">
                     <span className="font-semibold">{formatPrice(pricing.price)}</span>
                     {pricing.originalPrice != null && (
-                      <span className="text-xs text-muted-foreground line-through">{formatPrice(pricing.originalPrice)}</span>
+                      <span className="text-xs text-muted-foreground line-through">
+                        {formatPrice(pricing.originalPrice)}
+                      </span>
                     )}
                   </span>
                 </button>
                 <div className="flex items-center gap-1">
                   <Switch
                     checked={book.is_published}
-                    onCheckedChange={(value) => flag.mutate({ id: book.id, flag: "is_published", value })}
+                    onCheckedChange={(value) =>
+                      flag.mutate({ id: book.id, flag: "is_published", value })
+                    }
                     aria-label={`Live in the library: ${book.title}`}
                   />
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full" aria-label={`More for ${book.title}`}>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-11 w-11 rounded-full"
+                        aria-label={`More for ${book.title}`}
+                      >
                         <MoreHorizontal aria-hidden />
                       </Button>
                     </DropdownMenuTrigger>
@@ -212,15 +254,41 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
                       <DropdownMenuItem onSelect={() => onEdit(book)}>
                         <Pencil aria-hidden /> Edit details
                       </DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => flag.mutate({ id: book.id, flag: "is_published", value: !book.is_published })}>
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          flag.mutate({
+                            id: book.id,
+                            flag: "is_published",
+                            value: !book.is_published,
+                          })
+                        }
+                      >
                         {book.is_published ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
                         {book.is_published ? "Hide from library" : "Show in library"}
                       </DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => flag.mutate({ id: book.id, flag: "is_featured", value: !book.is_featured })}>
-                        <Star aria-hidden /> {book.is_featured ? "Remove from Featured" : "Add to Featured"}
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          flag.mutate({
+                            id: book.id,
+                            flag: "is_featured",
+                            value: !book.is_featured,
+                          })
+                        }
+                      >
+                        <Star aria-hidden />{" "}
+                        {book.is_featured ? "Remove from Featured" : "Add to Featured"}
                       </DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => flag.mutate({ id: book.id, flag: "is_recommended", value: !book.is_recommended })}>
-                        <Sparkles aria-hidden /> {book.is_recommended ? "Remove from Recommended" : "Add to Recommended"}
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          flag.mutate({
+                            id: book.id,
+                            flag: "is_recommended",
+                            value: !book.is_recommended,
+                          })
+                        }
+                      >
+                        <Sparkles aria-hidden />{" "}
+                        {book.is_recommended ? "Remove from Recommended" : "Add to Recommended"}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
@@ -241,11 +309,25 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
                 </div>
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5 pl-[4rem]">
-                <Tag tone={book.is_published ? "live" : "muted"}>{book.is_published ? "Live" : "Hidden"}</Tag>
-                {book.is_featured && <Tag><Star aria-hidden /> Featured</Tag>}
-                {book.is_recommended && <Tag><Sparkles aria-hidden /> Recommended</Tag>}
+                <Tag tone={book.is_published ? "live" : "muted"}>
+                  {book.is_published ? "Live" : "Hidden"}
+                </Tag>
+                {book.is_featured && (
+                  <Tag>
+                    <Star aria-hidden /> Featured
+                  </Tag>
+                )}
+                {book.is_recommended && (
+                  <Tag>
+                    <Sparkles aria-hidden /> Recommended
+                  </Tag>
+                )}
                 {pricing.onOffer && <Tag tone="live">{pricing.percentOff}% off</Tag>}
-                {!hasFile && <Tag tone="warn"><FileWarning aria-hidden /> No file</Tag>}
+                {!hasFile && (
+                  <Tag tone="warn">
+                    <FileWarning aria-hidden /> No file
+                  </Tag>
+                )}
               </div>
             </li>
           );
@@ -254,9 +336,13 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
 
       {shown.length === 0 && (
         <div className="glass-flat mt-2 rounded-3xl p-8 text-center">
-          <p className="font-display text-2xl">{books.length === 0 ? "No books yet" : "Nothing matches"}</p>
+          <p className="font-display text-2xl">
+            {books.length === 0 ? "No books yet" : "Nothing matches"}
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {books.length === 0 ? "Add the first book to open the library." : "Try another word or filter."}
+            {books.length === 0
+              ? "Add the first book to open the library."
+              : "Try another word or filter."}
           </p>
           {books.length === 0 && (
             <Button className="mt-5 rounded-full" onClick={onAdd}>
@@ -269,7 +355,13 @@ export function BookList({ books, categories, withFile, counts, onEdit, onAdd, a
   );
 }
 
-function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "live" | "muted" | "warn" }) {
+function Tag({
+  children,
+  tone = "plain",
+}: {
+  children: ReactNode;
+  tone?: "plain" | "live" | "muted" | "warn";
+}) {
   return (
     <span
       className={cn(

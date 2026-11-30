@@ -1,7 +1,15 @@
 import { getPricing, searchBooks, type Book } from "./catalog";
 
 /** The owner desk's quick filters for the book list. */
-export const BOOK_FILTERS = ["all", "live", "hidden", "featured", "recommended", "offer", "nofile"] as const;
+export const BOOK_FILTERS = [
+  "all",
+  "live",
+  "hidden",
+  "featured",
+  "recommended",
+  "offer",
+  "nofile",
+] as const;
 export type BookFilter = (typeof BOOK_FILTERS)[number];
 
 export function isBookFilter(value: unknown): value is BookFilter {
@@ -47,7 +55,11 @@ export function filterDeskBooks(books: Book[], q: DeskQuery): Book[] {
 }
 
 /** Counts shown on the desk's summary cards, one per quick filter. */
-export function deskCounts(books: Book[], bookIdsWithFile: ReadonlySet<string>, now: Date = new Date()) {
+export function deskCounts(
+  books: Book[],
+  bookIdsWithFile: ReadonlySet<string>,
+  now: Date = new Date(),
+) {
   const counts = Object.fromEntries(BOOK_FILTERS.map((f) => [f, 0])) as Record<BookFilter, number>;
   for (const book of books) {
     for (const filter of BOOK_FILTERS) {

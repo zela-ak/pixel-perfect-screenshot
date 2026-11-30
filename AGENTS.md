@@ -40,3 +40,5 @@ use the editor.
 - The service worker is registered only in `src/lib/pwa-register.ts`, never in previews or dev.
 - Colours are tokens in `src/styles.css` drawn from the user's reference images; do not add new hues.
 - Sign-in is email and password only, for the owner; non-owner accounts are sent to the library. Why: the user removed social sign-in.
+
+- Owner desk filters and counts live in `src/lib/admin-desk.ts`, with URL state on the admin route; book and category management use separate components. Why: keep management screens focused and filter behaviour testable.

@@ -92,7 +92,8 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
       onSaved();
       onClose();
     },
-    onError: (error) => toast.error(error instanceof Error ? error.message : "The book wasn't saved"),
+    onError: (error) =>
+      toast.error(error instanceof Error ? error.message : "The book wasn't saved"),
   });
 
   const submit = (event: FormEvent) => {
@@ -158,29 +159,56 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
             {book ? "Edit book" : "Add a book"}
           </DialogTitle>
           <DialogDescription>
-            {values.isPublished ? "Live books appear in the library as soon as you save." : "Hidden books stay off the library until you make them live."}
+            {values.isPublished
+              ? "Live books appear in the library as soon as you save."
+              : "Hidden books stay off the library until you make them live."}
           </DialogDescription>
         </DialogHeader>
 
-        <form id="book-form" onSubmit={submit} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-7" noValidate>
+        <form
+          id="book-form"
+          onSubmit={submit}
+          className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-7"
+          noValidate
+        >
           <Section title="Cover and details">
             <div className="grid gap-5 sm:grid-cols-[8rem_minmax(0,1fr)]">
-              <label htmlFor="cover" className="group flex cursor-pointer flex-row items-center gap-4 sm:flex-col sm:items-start">
+              <label
+                htmlFor="cover"
+                className="group flex cursor-pointer flex-row items-center gap-4 sm:flex-col sm:items-start"
+              >
                 <BookCover book={previewBook} className="w-24 sm:w-32" />
                 <span className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-semibold group-hover:bg-accent">
-                  <ImageUp className="h-4 w-4" aria-hidden /> {book?.cover_url || coverFile ? "Change cover" : "Upload cover"}
+                  <ImageUp className="h-4 w-4" aria-hidden />{" "}
+                  {book?.cover_url || coverFile ? "Change cover" : "Upload cover"}
                 </span>
-                <input id="cover" type="file" accept="image/*" className="sr-only" onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)} />
+                <input
+                  id="cover"
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(e) => setCoverFile(e.target.files?.[0] ?? null)}
+                />
               </label>
               <div className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="title">Book title</Label>
-                  <Input id="title" className={field} value={values.title} onChange={(e) => set("title", e.target.value)} />
+                  <Input
+                    id="title"
+                    className={field}
+                    value={values.title}
+                    onChange={(e) => set("title", e.target.value)}
+                  />
                   {error("title")}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="author">Author</Label>
-                  <Input id="author" className={field} value={values.author} onChange={(e) => set("author", e.target.value)} />
+                  <Input
+                    id="author"
+                    className={field}
+                    value={values.author}
+                    onChange={(e) => set("author", e.target.value)}
+                  />
                   {error("author")}
                 </div>
                 <div className="space-y-1.5">
@@ -218,7 +246,16 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="space-y-1.5">
                 <Label htmlFor="price">Price (TSh)</Label>
-                <Input id="price" type="number" inputMode="numeric" min={0} step={1} className={field} value={values.price} onChange={(e) => set("price", e.target.value)} />
+                <Input
+                  id="price"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  step={1}
+                  className={field}
+                  value={values.price}
+                  onChange={(e) => set("price", e.target.value)}
+                />
                 {error("price")}
               </div>
               <div className="space-y-1.5">
@@ -238,7 +275,13 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="offer-ends">Offer ends</Label>
-                <Input id="offer-ends" type="date" className={field} value={values.offerEnds} onChange={(e) => set("offerEnds", e.target.value)} />
+                <Input
+                  id="offer-ends"
+                  type="date"
+                  className={field}
+                  value={values.offerEnds}
+                  onChange={(e) => set("offerEnds", e.target.value)}
+                />
                 <p className="text-xs text-muted-foreground">Empty means no end date.</p>
               </div>
             </div>
@@ -248,7 +291,8 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
                 {pricePreview.onOffer && pricePreview.originalPrice != null && (
                   <span className="text-muted-foreground">
                     {" "}
-                    instead of {formatPrice(pricePreview.originalPrice)} · {pricePreview.percentOff}% off
+                    instead of {formatPrice(pricePreview.originalPrice)} · {pricePreview.percentOff}
+                    % off
                   </span>
                 )}
               </p>
@@ -267,7 +311,9 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
                   <span className="min-w-0 flex-1 truncate text-sm">
                     {bookFile ? bookFile.name : file ? file.file_name : "Choose a file"}
                   </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{bookFile ? "New" : file ? "Replace" : "Private"}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {bookFile ? "New" : file ? "Replace" : "Private"}
+                  </span>
                 </label>
                 <input
                   id="book-file"
@@ -280,8 +326,16 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="published-on">Arrival date</Label>
-                <Input id="published-on" type="date" className={field} value={values.publishedOn} onChange={(e) => set("publishedOn", e.target.value)} />
-                <p className="text-xs text-muted-foreground">The newest dates show first in New Arrivals.</p>
+                <Input
+                  id="published-on"
+                  type="date"
+                  className={field}
+                  value={values.publishedOn}
+                  onChange={(e) => set("publishedOn", e.target.value)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  The newest dates show first in New Arrivals.
+                </p>
                 {error("publishedOn")}
               </div>
             </div>
@@ -307,7 +361,11 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
                     <span className="block text-sm font-semibold">{label}</span>
                     <span className="block text-xs text-muted-foreground">{hint}</span>
                   </span>
-                  <Switch checked={values[key]} onCheckedChange={(checked) => set(key, checked)} aria-label={label} />
+                  <Switch
+                    checked={values[key]}
+                    onCheckedChange={(checked) => set(key, checked)}
+                    aria-label={label}
+                  />
                 </label>
               ))}
             </div>
@@ -315,10 +373,20 @@ export function BookEditor({ open, book, file, categories, onClose, onSaved }: P
         </form>
 
         <DialogFooter className="flex-row justify-end gap-2 border-t border-border px-5 py-4 sm:px-7">
-          <Button type="button" variant="ghost" onClick={onClose} className="h-12 rounded-full px-5">
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={onClose}
+            className="h-12 rounded-full px-5"
+          >
             Cancel
           </Button>
-          <Button type="submit" form="book-form" disabled={mutation.isPending} className="h-12 flex-1 rounded-full px-7 sm:flex-none">
+          <Button
+            type="submit"
+            form="book-form"
+            disabled={mutation.isPending}
+            className="h-12 flex-1 rounded-full px-7 sm:flex-none"
+          >
             {mutation.isPending ? "Saving…" : book ? "Save changes" : "Add book"}
           </Button>
         </DialogFooter>

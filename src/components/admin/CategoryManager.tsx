@@ -37,7 +37,8 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
   const [form, setForm] = useState<{ existing: Category | null } | null>(null);
   const [name, setName] = useState("");
   const [tagline, setTagline] = useState("");
-  const onError = (e: unknown) => toast.error(e instanceof Error ? e.message : "That change wasn't saved");
+  const onError = (e: unknown) =>
+    toast.error(e instanceof Error ? e.message : "That change wasn't saved");
 
   const open = (existing: Category | null) => {
     setForm({ existing });
@@ -81,7 +82,12 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
       toast.error("Add a name for the category");
       return;
     }
-    save.mutate({ existing: form?.existing ?? null, name, tagline, nextOrder: categories.length + 1 });
+    save.mutate({
+      existing: form?.existing ?? null,
+      name,
+      tagline,
+      nextOrder: categories.length + 1,
+    });
   };
 
   return (
@@ -104,7 +110,10 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
               key={category.id}
               className="glass-flat grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-3xl p-3 pl-4"
             >
-              <span className="font-display text-3xl leading-none text-muted-foreground" aria-hidden>
+              <span
+                className="font-display text-3xl leading-none text-muted-foreground"
+                aria-hidden
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
@@ -137,7 +146,12 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-11 w-11 rounded-full" aria-label={`More for ${category.name}`}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-11 w-11 rounded-full"
+                      aria-label={`More for ${category.name}`}
+                    >
                       <MoreHorizontal aria-hidden />
                     </Button>
                   </DropdownMenuTrigger>
@@ -184,7 +198,13 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
             </DialogHeader>
             <div className="space-y-1.5">
               <Label htmlFor="category-name">Name</Label>
-              <Input id="category-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="h-12 rounded-2xl" />
+              <Input
+                id="category-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={80}
+                className="h-12 rounded-2xl"
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="category-tagline">Short line (optional)</Label>
@@ -197,7 +217,12 @@ export function CategoryManager({ categories, books, refresh, askConfirm }: Prop
               />
             </div>
             <DialogFooter className="gap-2">
-              <Button type="button" variant="ghost" className="rounded-full" onClick={() => setForm(null)}>
+              <Button
+                type="button"
+                variant="ghost"
+                className="rounded-full"
+                onClick={() => setForm(null)}
+              >
                 Cancel
               </Button>
               <Button type="submit" disabled={save.isPending} className="rounded-full px-6">

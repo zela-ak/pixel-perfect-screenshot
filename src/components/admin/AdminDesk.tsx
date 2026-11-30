@@ -134,7 +134,10 @@ function Desk() {
   const queryClient = useQueryClient();
   const search = useSearch({ from: "/_authenticated/admin" });
   const navigate = useNavigate({ from: "/admin" });
-  const { data, isPending, error } = useQuery({ queryKey: ["admin", "data"], queryFn: fetchAdminData });
+  const { data, isPending, error } = useQuery({
+    queryKey: ["admin", "data"],
+    queryFn: fetchAdminData,
+  });
   const [editing, setEditing] = useState<{ book: Book | null } | null>(null);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
 
@@ -148,7 +151,9 @@ function Desk() {
 
   if (isPending) return <DeskSkeleton />;
   if (error || !data)
-    return <p className="mt-12 text-sm text-destructive">The catalogue didn't load. Reload the page.</p>;
+    return (
+      <p className="mt-12 text-sm text-destructive">The catalogue didn't load. Reload the page.</p>
+    );
 
   const tab = search.tab ?? "books";
   const showBooks = (show: BookFilter) =>
@@ -160,41 +165,103 @@ function Desk() {
       replace: true,
     });
 
-  const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const today = new Date().toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
   return (
     <>
-      <section className="mt-7 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
+      <section className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">{today}</p>
           <h1 className="font-display mt-1 text-4xl leading-none sm:text-5xl">Your catalogue</h1>
         </div>
-        <Button className="hidden rounded-full px-6 sm:inline-flex" onClick={() => setEditing({ book: null })}>
+        <Button
+          className="h-11 rounded-full px-4 sm:px-6"
+          onClick={() => setEditing({ book: null })}
+        >
           <Plus aria-hidden /> Add a book
         </Button>
       </section>
 
-      <section aria-label="Summary" className="no-scrollbar -mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-6 lg:overflow-visible">
-        <Stat icon={<BookCheck />} label="Live" value={counts.live} hint={`of ${counts.all} books`} onClick={() => showBooks("live")} active={tab === "books" && search.show === "live"} />
-        <Stat icon={<EyeOff />} label="Hidden" value={counts.hidden} hint="not in the library" onClick={() => showBooks("hidden")} active={tab === "books" && search.show === "hidden"} />
-        <Stat icon={<Star />} label="Featured" value={counts.featured} hint="on the home screen" onClick={() => showBooks("featured")} active={tab === "books" && search.show === "featured"} />
-        <Stat icon={<Percent />} label="On offer" value={counts.offer} hint="discount running" onClick={() => showBooks("offer")} active={tab === "books" && search.show === "offer"} />
-        <Stat icon={<FileWarning />} label="No file" value={counts.nofile} hint="book file missing" onClick={() => showBooks("nofile")} active={tab === "books" && search.show === "nofile"} warn={counts.nofile > 0} />
-        <Stat icon={<BookDashed />} label="Categories" value={data.categories.length} hint="shelves" onClick={() => void navigate({ search: { tab: "categories" }, replace: true })} active={tab === "categories"} />
+      <section
+        aria-label="Summary"
+        className="no-scrollbar -mx-5 mt-5 flex gap-3 overflow-x-auto px-5 pb-1 lg:grid lg:grid-cols-6 lg:overflow-visible"
+      >
+        <Stat
+          icon={<BookCheck />}
+          label="Live"
+          value={counts.live}
+          hint={`of ${counts.all} books`}
+          onClick={() => showBooks("live")}
+          active={tab === "books" && search.show === "live"}
+        />
+        <Stat
+          icon={<EyeOff />}
+          label="Hidden"
+          value={counts.hidden}
+          hint="not in the library"
+          onClick={() => showBooks("hidden")}
+          active={tab === "books" && search.show === "hidden"}
+        />
+        <Stat
+          icon={<Star />}
+          label="Featured"
+          value={counts.featured}
+          hint="on the home screen"
+          onClick={() => showBooks("featured")}
+          active={tab === "books" && search.show === "featured"}
+        />
+        <Stat
+          icon={<Percent />}
+          label="On offer"
+          value={counts.offer}
+          hint="discount running"
+          onClick={() => showBooks("offer")}
+          active={tab === "books" && search.show === "offer"}
+        />
+        <Stat
+          icon={<FileWarning />}
+          label="No file"
+          value={counts.nofile}
+          hint="book file missing"
+          onClick={() => showBooks("nofile")}
+          active={tab === "books" && search.show === "nofile"}
+          warn={counts.nofile > 0}
+        />
+        <Stat
+          icon={<BookDashed />}
+          label="Categories"
+          value={data.categories.length}
+          hint="shelves"
+          onClick={() => void navigate({ search: { tab: "categories" }, replace: true })}
+          active={tab === "categories"}
+        />
       </section>
 
       <Tabs
         value={tab}
         onValueChange={(value) =>
-          void navigate({ search: value === "categories" ? { tab: "categories" } : {}, replace: true })
+          void navigate({
+            search: value === "categories" ? { tab: "categories" } : {},
+            replace: true,
+          })
         }
-        className="mt-7"
+        className="mt-5"
       >
         <TabsList className="glass-flat h-12 w-full rounded-full p-1 sm:w-auto">
-          <TabsTrigger value="books" className="h-10 flex-1 rounded-full px-6 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:flex-none">
+          <TabsTrigger
+            value="books"
+            className="h-10 flex-1 rounded-full px-6 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:flex-none"
+          >
             Books · {counts.all}
           </TabsTrigger>
-          <TabsTrigger value="categories" className="h-10 flex-1 rounded-full px-6 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:flex-none">
+          <TabsTrigger
+            value="categories"
+            className="h-10 flex-1 rounded-full px-6 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:flex-none"
+          >
             Categories · {data.categories.length}
           </TabsTrigger>
         </TabsList>
@@ -213,18 +280,14 @@ function Desk() {
         </TabsContent>
 
         <TabsContent value="categories" className="mt-5">
-          <CategoryManager categories={data.categories} books={data.books} refresh={refresh} askConfirm={setConfirm} />
+          <CategoryManager
+            categories={data.categories}
+            books={data.books}
+            refresh={refresh}
+            askConfirm={setConfirm}
+          />
         </TabsContent>
       </Tabs>
-
-      {tab === "books" && (
-        <Button
-          className="shadow-float fixed bottom-6 right-5 z-20 h-14 rounded-full px-6 text-base sm:hidden"
-          onClick={() => setEditing({ book: null })}
-        >
-          <Plus aria-hidden /> Add a book
-        </Button>
-      )}
 
       <BookEditor
         open={editing !== null}
@@ -277,12 +340,13 @@ function Stat({
   warn?: boolean;
 }) {
   return (
-    <button
+    <Button
+      variant="ghost"
       type="button"
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "glass-flat flex w-36 shrink-0 flex-col items-start gap-3 rounded-3xl p-4 text-left transition-colors lg:w-auto",
+        "glass-flat flex h-auto w-36 shrink-0 flex-col items-start gap-2 rounded-3xl p-3 text-left whitespace-normal lg:w-auto lg:p-4",
         active && "border-glow bg-accent",
       )}
     >
@@ -296,11 +360,11 @@ function Stat({
         {icon}
       </span>
       <span>
-        <span className="font-display block text-4xl leading-none">{value}</span>
+        <span className="font-display block text-3xl leading-none lg:text-4xl">{value}</span>
         <span className="mt-1 block text-sm font-semibold">{label}</span>
-        <span className="block text-xs text-muted-foreground">{hint}</span>
+        <span className="hidden text-xs text-muted-foreground lg:block">{hint}</span>
       </span>
-    </button>
+    </Button>
   );
 }
 

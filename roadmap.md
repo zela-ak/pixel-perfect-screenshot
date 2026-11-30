@@ -1,8 +1,11 @@
 # Roadmap
 
+- [x] Improve owner desk: summary, filters, quick actions, book editor and categories
+- [x] Disable email verification; verify only the owner email holds admin access
+
 - [x] Remove Google/Lovable sign-in and Featured caption; make accounts optional
 - [x] Short home with rising section pages, background blur and redesigned drawer
-- [ ] Verify administrator access signed in — blocked: test-account sign-in was declined
+- [x] Verify administrator access signed in as the owner
 
 - [x] Public app: home, categories, search, offers, book screen, drawer, layered transitions
 - [x] Admin area: sign-in, books, categories, uploads (built; not yet tried signed in)

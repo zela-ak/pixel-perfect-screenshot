@@ -23,6 +23,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
     meta: [
       { title: "Owner desk — NGESSI LIBRARY" },
       { name: "description", content: "Manage the NGESSI LIBRARY catalogue." },
+      { property: "og:title", content: "Owner desk — NGESSI LIBRARY" },
+      { property: "og:description", content: "Manage the NGESSI LIBRARY catalogue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

@@ -12,6 +12,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "Owner sign in — NGESSI LIBRARY" },
       { name: "description", content: "Sign in to manage the NGESSI LIBRARY catalogue." },
+      { property: "og:title", content: "Owner sign in — NGESSI LIBRARY" },
+      { property: "og:description", content: "Sign in to manage the NGESSI LIBRARY catalogue." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -52,7 +56,10 @@ function AuthPage() {
         });
         if (error) throw error;
         if (data.session) await navigate({ to: "/admin", replace: true });
-        else setNotice("Check your email and open the confirmation link, then sign in here.");
+        else {
+          setMode("signin");
+          setNotice("Sign in with your email and password. No email verification is needed.");
+        }
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -77,7 +84,8 @@ function AuthPage() {
       </Link>
       <h1 className="font-display mt-6 text-5xl leading-none">{heading}</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        An account is optional. Everyone sees the same library; only the administrator can manage it.
+        An account is optional. Everyone sees the same library; only the administrator can manage
+        it.
       </p>
 
       <form onSubmit={submit} className="mt-8 space-y-4">
@@ -121,16 +129,28 @@ function AuthPage() {
 
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {mode !== "signin" && (
-          <button type="button" className="underline underline-offset-4" onClick={() => setMode("signin")}>
+          <button
+            type="button"
+            className="underline underline-offset-4"
+            onClick={() => setMode("signin")}
+          >
             Back to sign in
           </button>
         )}
         {mode === "signin" && (
           <>
-            <button type="button" className="underline underline-offset-4" onClick={() => setMode("signup")}>
+            <button
+              type="button"
+              className="underline underline-offset-4"
+              onClick={() => setMode("signup")}
+            >
               Create account
             </button>
-            <button type="button" className="underline underline-offset-4" onClick={() => setMode("forgot")}>
+            <button
+              type="button"
+              className="underline underline-offset-4"
+              onClick={() => setMode("forgot")}
+            >
               Forgot password?
             </button>
           </>

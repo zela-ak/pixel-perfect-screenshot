@@ -12,6 +12,10 @@ export const Route = createFileRoute("/reset-password")({
     meta: [
       { title: "Set a new password — NGESSI LIBRARY" },
       { name: "description", content: "Choose a new password for the owner account." },
+      { property: "og:title", content: "Set a new password — NGESSI LIBRARY" },
+      { property: "og:description", content: "Choose a new password for the owner account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
