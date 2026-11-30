@@ -22,6 +22,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice, getPricing, type Book, type Category } from "@/lib/catalog";
+import { accountDestination } from "@/lib/account-destination";
 
 import {
   deleteBook,
@@ -49,10 +50,9 @@ export function AdminDesk({ userId, userEmail }: { userId: string; userEmail: st
   });
 
   // Any other account sees the same library as everyone, so send it there.
-  const notOwner = role.data === false;
+  const notOwner = role.data !== undefined && accountDestination(role.data) === "/";
   useEffect(() => {
     if (!notOwner) return;
-    toast.message("This account isn't the owner's, so here is the library.");
     void navigate({ to: "/", replace: true });
   }, [notOwner, navigate]);
 

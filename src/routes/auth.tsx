@@ -68,7 +68,7 @@ function AuthPage() {
   };
 
   const heading =
-    mode === "signin" ? "Owner sign in" : mode === "signup" ? "Create the owner account" : "Reset password";
+    mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Reset password";
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-sm flex-col justify-center px-6 py-16">
@@ -77,7 +77,7 @@ function AuthPage() {
       </Link>
       <h1 className="font-display mt-6 text-5xl leading-none">{heading}</h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        Only the library owner needs to sign in. Readers browse and buy without an account.
+        An account is optional. Everyone sees the same library; only the administrator can manage it.
       </p>
 
       <form onSubmit={submit} className="mt-8 space-y-4">
@@ -128,7 +128,7 @@ function AuthPage() {
         {mode === "signin" && (
           <>
             <button type="button" className="underline underline-offset-4" onClick={() => setMode("signup")}>
-              First time? Create the owner account
+              Create account
             </button>
             <button type="button" className="underline underline-offset-4" onClick={() => setMode("forgot")}>
               Forgot password?
@@ -136,6 +136,9 @@ function AuthPage() {
           </>
         )}
       </div>
+      <Button asChild variant="link" className="mt-6 h-11 justify-start px-0">
+        <Link to="/">Continue without an account</Link>
+      </Button>
     </div>
   );
 }

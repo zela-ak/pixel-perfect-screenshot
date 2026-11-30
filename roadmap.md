@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Remove Google/Lovable sign-in and Featured caption; make accounts optional
+- [x] Short home with rising section pages, background blur and redesigned drawer
+- [ ] Verify administrator access signed in — blocked: test-account sign-in was declined
+
 - [x] Public app: home, categories, search, offers, book screen, drawer, layered transitions
 - [x] Admin area: sign-in, books, categories, uploads (built; not yet tried signed in)
 - [x] Owner access for ayoubzela@gmail.com
